@@ -1,5 +1,5 @@
 
-# DocuWare for Docusign IAM
+# Oracle for Docusign IAM
 
 Learn how to install, configure, and use the **DocuWare Extension for Docusign** to connect your DocuWare environment with Docusign, retrieve document information, update index fields, and store signed documents.
 
