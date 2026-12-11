@@ -229,35 +229,6 @@ The action uploads the selected file as an attachment. It does not replace the u
 
 ## Important Information and Limitations
 
-### Purchase Order lifecycle
-
-Purchase Orders are presented as one business object. Internally, the integration uses `purchaseOrders` for read/search and `draftPurchaseOrders` for create, update and attachment upload. The corresponding draft must exist and be eligible for the operation. Approved or otherwise restricted orders may require a change order. A newly created draft may not be immediately available through the read resource.
-
-### Field availability and mandatory fields
-
-Fields are dynamically discovered from Oracle REST metadata. Only searchable fields can be used in matching rules; only supported writable fields can be modified. System-generated identifiers are read-only. Purchase Order write fields are limited to compatible fields shared by the read and draft resources. Required draft-only fields may limit creation through the standard integration. Oracle performs final validation. The current metadata design may display creation-required fields in Update; verify partial updates in your environment.
-
-### Search operators and dates
-
-Equal to is the currently demonstrated operator. Less than, Greater than, Less than or equal to and Greater than or equal to require field-type validation and Docusign app-specific enablement. Do not assume these are available until enabled and tested. Use `YYYY-MM-DD` for date-only fields and ISO 8601 with timezone for DateTime searches. Current DateTime equality handling searches a 24-hour range starting at the supplied timestamp, rather than exact timestamp equality. Timestamp ordering requires further validation. Certain characters, including semicolons and control characters, are restricted in search values.
-
-### Record limits and identifiers
-
-The displayed Maestro Read configuration returns at most five records for Multiple records and the first match for A single record. Use `POHeaderId` and `SupplierId` for record-specific operations, not the business reference numbers. Preserve identifiers as returned by the integration.
-
-### Child resources
-
-Standard integration scope is supported header-level fields and attachments. Purchase Order lines, schedules and distributions, and Supplier sites, addresses, contacts and bank accounts are outside the current standard scope. A header-level SupplierSite field does not imply support for the supplier sites child resource.
-
-### Attachments
-
-The integration currently limits uploads to 20 MB per file; Oracle and Docusign restrictions may impose additional limits. Purchase Order uploads use the configured attachment category (currently `TO_SUPPLIER`); verify that this category is appropriate for the intended document visibility. Supplier attachments depend on Oracle configuration. Existing Oracle attachments cannot be downloaded through this extension.
-
-### Authentication and permissions
-
-Oracle authentication currently uses username and password; the Docusign connection uses OAuth authorization. Oracle credentials are stored encrypted by the integration service. Use an authorized account with appropriate procurement roles and data access. The current connection validation uses Purchase Order access, so a supplier-only account may not pass connection validation. Oracle E-Business Suite is outside the current scope.
-## Important Information and Limitations
-
 1. The extension currently supports Purchase Orders and Suppliers in Oracle Fusion Cloud.
 2. The availability of fields for searching, creating and updating records depends on Oracle Fusion field definitions and user permissions.
 3. The **Equal to** comparison operator is currently available in Docusign Workflow Builder. Additional comparison operators are subject to Docusign enablement.
