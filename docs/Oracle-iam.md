@@ -1,260 +1,470 @@
+# Oracle Fusion for Docusign IAM
 
-# Oracle for Docusign IAM
-
-Learn how to install, configure, and use the **DocuWare Extension for Docusign** to connect your DocuWare environment with Docusign, retrieve document information, update index fields, and store signed documents.
+Learn how to configure and use the **Oracle Fusion Extension for Docusign** to connect your Oracle Fusion Cloud environment with Docusign, retrieve business information, create and update supported records, and store completed signed documents.
 
 ## Overview
 
-The DocuWare Extension for Docusign, developed by **ePillars Systems LLC**, integrates DocuWare document management with Docusign eSignature and Maestro workflows.
+The Oracle Fusion Extension for Docusign, developed by **ePillars Systems LLC**, integrates Oracle Fusion Cloud Procurement with Docusign eSignature and Maestro workflows.
 
 The integration enables users to:
 
-- Connect DocuWare Cloud or supported on-premises environments to Docusign.
-- Access DocuWare File Cabinets and retrieve document index information.
-- Search and select existing DocuWare records.
-- Create records and update document index fields through Docusign workflows.
-- Store completed signed documents in DocuWare.
+- Connect Oracle Fusion Cloud environments to Docusign.
+- Retrieve Purchase Order and Supplier information.
+- Search and select existing Oracle Fusion records.
+- Create and update supported business records through Docusign workflows.
+- Store completed signed documents as attachments against Oracle Fusion records.
 - Configure Private or Shared connections according to business requirements.
+- Dynamically retrieve available business fields based on Oracle Fusion metadata.
+
+### Supported Business Objects
+
+| Business Object | Description |
+|---|---|
+| Purchase Orders | Retrieve purchase order information, create and update eligible draft purchase orders, and store document attachments. |
+| Suppliers | Retrieve supplier information, create and update supported supplier records, and store document attachments. |
+
+The availability of individual operations depends on Oracle Fusion configuration, record status, user permissions and supported API capabilities.
 
 ## How to Install and Configure
 
-### Step 1: Locate the DocuWare App in Docusign App Center
+### Step 1: Locate the Oracle Fusion App in Docusign App Center
 
-In your Docusign account, navigate to **App Center** and search for **DocuWare** by ePillars Systems LLC.
+In your Docusign account, navigate to **App Center** and search for the Oracle Fusion extension by **ePillars Systems LLC**.
 
-<img src="docuwareasset/01-docuware-app-center.png" width="500" alt="DocuWare app in Docusign App Center">
+Follow the available installation or partner-assisted onboarding instructions.
 
-Click **Install App**.
+### Step 2: Connect Your Oracle Fusion Account
 
-### Step 2: Connect Your DocuWare Account
-
-1. After installing the application, open the DocuWare app from Docusign App Center.
+1. Open the Oracle Fusion extension from Docusign App Center.
 2. Click **Connect Account**.
-
-<img src="docuwareasset/02-connect-account.png" width="500" alt="Connect DocuWare account">
-
-3. Review the authorization information and click **Install and Authorize**.
-
-<img src="docuwareasset/03-install-and-authorize.png" width="500" alt="Install and authorize DocuWare extension">
+3. Review the authorization information and click **Install and Authorize**, where applicable.
 
 ### Step 3: Choose the Connection Type
 
 Select the connection type that meets your organization's requirements.
 
-<img src="docuwareasset/04-connection-type.png" width="500" alt="Choose Private or Shared DocuWare connection">
+- **Private:** The connection is intended for the individual connection owner.
+- **Shared:** The connection can be made available to authorized users according to Docusign connection-sharing settings.
 
-- **Private:** The connection is intended for the individual user.
-- **Shared:** The connection can be shared with authorized users according to the available Docusign connection settings.
+Choose the appropriate connection type and click **Next**.
 
-Choose **Private** or **Shared**, then click **Next**.
+### Step 4: Name Your Oracle Fusion Connection
 
-### Step 4: Name Your DocuWare Connection
+Enter a meaningful name to identify your Oracle Fusion connection.
 
-Enter a meaningful name to identify the DocuWare connection.
+For example:
 
-<img src="docuwareasset/05-connection-name.png" width="500" alt="Name the DocuWare connection">
-
-For example, `DocuWare Production` or `DocuWare Test Environment`.
+- Oracle Fusion Production
+- Oracle Fusion Test Environment
+- Oracle Fusion Procurement
 
 Click **Login** to continue.
 
-### Step 5: Enter Your DocuWare Connection Details
+### Step 5: Enter Your Oracle Fusion Connection Details
 
-The DocuWare connection page will appear.
-
-<img src="docuwareasset/06-docuware-login.png" width="500" alt="DocuWare connection login screen">
+The Oracle Fusion connection page will appear.
 
 Enter the following information:
 
-- **DocuWare Base URL:** Your DocuWare server address, for example, `https://company.docuware.cloud`.
-- **Organization:** Your DocuWare organization name.
-- **Username:** Your DocuWare user account.
-- **Password:** The password associated with your DocuWare account.
+- **Oracle Fusion Base URL:** Your Oracle Fusion Cloud environment URL, for example, `https://yourcompany.fa.oraclecloud.com`.
+- **Username:** Your authorized Oracle Fusion user account.
+- **Password:** The password associated with your Oracle Fusion account.
 
-Click **Connect Securely**. The application validates the connection information before proceeding to authorization.
+Enter only the base URL. Do not include REST API endpoint paths or query parameters.
+
+Submit the connection details. The application validates the connection before proceeding to authorization.
 
 ### Step 6: Grant User Consent
 
-After entering the DocuWare connection details, the authorization page appears.
+Review the connection information and requested integration access.
 
-<img src="docuwareasset/07-docuware-consent.png" width="500" alt="DocuWare authorization consent screen">
+Click **Allow Access** to authorize the connection.
 
-Review the displayed DocuWare organization, username, and requested integration access. Click **Allow Access** to authorize the connection. After successful authorization, Docusign completes the connection process.
+After successful authorization, Docusign completes the connection process.
 
 ## How to Use the App
 
-Open **Docusign Maestro Workflow Builder**, choose the workflow you want to configure, and click **Add Step**. Select the appropriate DocuWare extension action.
+Open **Docusign Maestro Workflow Builder**, select the workflow you want to configure, and click **Add Step**.
 
-### 1. Read Data from DocuWare
+Select the appropriate Oracle Fusion extension action.
 
-Use **Read from DocuWare** to retrieve index fields from existing documents and make them available to later workflow steps.
+## 1. Read Data from Oracle Fusion
 
-#### Step 1: Select the connection and DocuWare object
+Use **Read from Oracle Fusion** to retrieve business information and make it available to subsequent workflow steps.
 
-1. Add the **Read from DocuWare** step.
-2. Under **Where will you read from?**, select your configured connection, such as `DocuWare demo (Shared)`.
-3. Under **DocuWare object**, select the File Cabinet, such as `Accounting`.
+### Step 1: Select the connection and business object
+
+1. Add the Read from Oracle Fusion step.
+2. Select your configured Oracle Fusion connection.
+3. Select one of the available business objects:
+   - Purchase Orders
+   - Suppliers
 4. Click **Next**.
 
-<img src="docuwareasset/08-read-connection.png" width="500" alt="Read from DocuWare connection and File Cabinet selection">
+### Step 2: Choose which fields to read
 
-#### Step 2: Choose which fields to read
+Click **Add or Remove Fields** and select the required business fields.
 
-1. Open **Which fields would you like to read?**
-2. Click **Add or Remove Fields**.
-3. Select the required index fields. In the example, the selected fields are **Document ID**, **Document Type**, **Company**, **Document Number**, and **Approver**.
-4. Click **Save and Exit**, then continue to the next section.
+#### Purchase Order Fields
 
-<img src="docuwareasset/09-read-select-fields.png" width="800" alt="Select DocuWare index fields to read">
+Examples of available fields include:
 
-#### Step 3: Configure the record matching rule
+| Field | Description |
+|---|---|
+| POHeaderId | Unique Purchase Order identifier |
+| OrderNumber | Purchase Order number |
+| Status | Purchase Order status |
+| Supplier | Supplier name |
+| SupplierId | Supplier identifier |
+| SupplierSite | Supplier site |
+| Buyer | Buyer name |
+| CreationDate | Purchase Order creation date |
+| Ordered | Ordered amount |
 
-1. Under **Which records are you reading from?**, select the DocuWare field to search, such as **Company (string)**.
-2. Set the operator to **Equal to**.
-3. Under **Workflow field**, select the corresponding workflow variable, such as **Company**.
+#### Supplier Fields
+
+Examples of available fields include:
+
+| Field | Description |
+|---|---|
+| SupplierId | Unique Supplier identifier |
+| Supplier | Supplier name |
+| SupplierNumber | Supplier number |
+| TaxRegistrationCountry | Tax registration country |
+| TaxpayerCountry | Taxpayer country |
+
+The available fields are dynamically retrieved from Oracle Fusion and may vary depending on the environment and supported metadata.
+
+Click **Save and Exit**, then continue to the next section.
+
+### Step 3: Configure the record matching rule
+
+1. Under **Which records are you reading from?**, select the field to search.
+2. Select an available comparison operator.
+3. Enter a value or select the corresponding workflow variable.
 4. Click **Done**.
 5. Choose **A single record** or **Multiple records**, depending on the expected results.
-6. Click **Apply** to save the step.
+6. Click **Apply**.
 
-<img src="docuwareasset/10-read-matching-rule.png" width="500" alt="Configure DocuWare read matching rule and record count">
+#### Example 1: Search for a Purchase Order
 
-**Example:** Search the Accounting File Cabinet for documents whose **Company** index field equals the Company value supplied by the workflow. If you expect one specific document, use a unique identifier such as **Document ID** rather than a potentially repeated company name.
+| Configuration | Value |
+|---|---|
+| Business Object | Purchase Orders |
+| Search Field | OrderNumber |
+| Operator | Equal to |
+| Workflow Field | Purchase Order Number |
 
-### 2. Create Records in DocuWare
+The workflow retrieves Purchase Order information matching the supplied Purchase Order number.
 
-Use **Writeback to DocuWare** with the **Create** setting to create a record using workflow data.
+#### Example 2: Search for a Supplier
 
-#### Step 1: Choose the destination and Create action
+| Configuration | Value |
+|---|---|
+| Business Object | Suppliers |
+| Search Field | SupplierNumber |
+| Operator | Equal to |
+| Workflow Field | Supplier Number |
 
-1. Click **Add Step** and select **Writeback to DocuWare**.
-2. Under **Where will you write to?**, choose the DocuWare connection.
-3. Select the DocuWare object or File Cabinet, such as **Accounting**.
-4. Under **Write settings**, select **Create**.
+The workflow retrieves Supplier information matching the supplied Supplier number.
+
+For operations requiring a specific record, retain the POHeaderId or SupplierId returned by the Read step.
+
+## 2. Create Records in Oracle Fusion
+
+Use **Writeback to Oracle Fusion** with the **Create** setting to create supported records using workflow data.
+
+### Step 1: Choose the destination and Create action
+
+1. Add the Writeback to Oracle Fusion step.
+2. Select the Oracle Fusion connection.
+3. Select Purchase Orders or Suppliers.
+4. Under **Write settings**, select **Create**, where available.
 5. Click **Next**.
 
-<img src="docuwareasset/11-writeback-settings.png" width="500" alt="Writeback to DocuWare destination and Create Update options">
-
-#### Step 2: Map the index fields
+### Step 2: Map the business fields
 
 1. Click **Add or Remove Fields**.
-2. Select the DocuWare fields you want to populate, such as **Document Type**, **Document Number**, **Status**, and **Approver**.
-3. For each field, enter a value or use the **+** button to select a workflow variable.
-4. Continue through any remaining configuration required for your chosen Create action.
-5. Click **Apply** to save the step.
+2. Select the fields required for record creation.
+3. Enter fixed values or map values from earlier workflow steps.
+4. Ensure all mandatory Oracle Fusion fields are populated.
+5. Click **Apply**.
 
-<img src="docuwareasset/12-writeback-field-mapping.png" width="500" alt="Map DocuWare index fields in Writeback step">
+### Creating Purchase Orders
 
-The configured Create action submits the mapped values when the workflow runs. Ensure the required fields and any document-creation requirements of the selected File Cabinet are satisfied.
+Purchase Order creation uses the Oracle Fusion Draft Purchase Orders REST resource.
 
-### 3. Update Existing DocuWare Index Fields
+The created Purchase Order remains subject to Oracle Fusion's procurement, validation, submission and approval processes.
 
-Use **Writeback to DocuWare** with the **Update** setting to modify index fields on an existing document.
+Creating a draft Purchase Order does not automatically submit or approve it.
 
-#### Step 1: Choose the destination and Update action
+### Creating Suppliers
 
-1. Add a **Writeback to DocuWare** step.
-2. Select your connection and File Cabinet.
-3. Under **Write settings**, choose **Update**.
+Supplier creation is subject to Oracle Fusion's supplier registration requirements, mandatory fields, duplicate validations and user permissions.
+
+Creating a supplier record does not automatically create supplier sites, addresses, contacts or bank accounts.
+
+## 3. Update Existing Oracle Fusion Records
+
+Use **Writeback to Oracle Fusion** with the **Update** setting to modify supported fields on existing records.
+
+### Step 1: Choose the destination and Update action
+
+1. Add the Writeback to Oracle Fusion step.
+2. Select your Oracle Fusion connection.
+3. Select Purchase Orders or Suppliers.
+4. Under **Write settings**, choose **Update**.
+5. Click **Next**.
+
+### Step 2: Select fields and map their new values
+
+1. Click **Add or Remove Fields**.
+2. Select the supported fields you want to update.
+3. Enter fixed values or map workflow variables.
 4. Click **Next**.
 
-<img src="docuwareasset/11-writeback-settings.png" width="500" alt="Select Update in DocuWare Writeback settings">
+Only fields supported for update by the extension and Oracle Fusion can be modified.
 
-#### Step 2: Select fields and map their new values
+### Step 3: Identify the record to update
 
-1. Under **Which fields are you writing to?**, click **Add or Remove Fields**.
-2. Select the fields you want to update, such as **Status**.
-3. Enter a fixed value, such as `Approved`, or use the **+** button to map a workflow field.
-4. Click **Next**.
+Use the unique Oracle Fusion record identifier returned by an earlier workflow step.
 
-<img src="docuwareasset/12-writeback-field-mapping.png" width="500" alt="Select and map fields to update in DocuWare">
+#### Updating a Purchase Order
 
-#### Step 3: Identify the document to update
+| Configuration | Value |
+|---|---|
+| Business Object | Purchase Orders |
+| Matching Field | POHeaderId |
+| Operator | Equal to |
+| Workflow Field | POHeaderId from an earlier Read step |
 
-1. Under **Which record are you writing to?**, select **Document ID (string)**.
-2. Set **Operator** to **Equal to**.
-3. For **Workflow field**, select the **Document ID** output from an earlier **Read from DocuWare** step.
-4. Click **Done**, then **Apply**.
+Purchase Order updates are performed through the Draft Purchase Orders REST resource and are subject to the current Purchase Order status.
 
-<img src="docuwareasset/13-writeback-matching-rule.png" width="500" alt="Match DocuWare update to existing Document ID">
+#### Updating a Supplier
 
-**Example:** Update the **Status** field to `Approved` in the Accounting File Cabinet where the **Document ID** matches the ID returned by the earlier Read step.
+| Configuration | Value |
+|---|---|
+| Business Object | Suppliers |
+| Matching Field | SupplierId |
+| Operator | Equal to |
+| Workflow Field | SupplierId from an earlier Read step |
 
-**Important:** The matching Document ID must refer to the intended existing document. Avoid using a broad matching rule that could identify multiple records.
+Click **Done**, then **Apply**.
 
-### 4. Store Signed Documents in DocuWare
+**Important:** Always use the correct unique record identifier. Avoid broad matching conditions that could identify multiple records.
 
-Use the extension's **File Output System of Record** action to store a completed Docusign document against an existing DocuWare record.
+## 4. Store Signed Documents in Oracle Fusion
 
-#### Step 1: Choose the file to store
+Use the extension's **File Output System of Record** action to store completed Docusign documents as attachments against existing Oracle Fusion records.
 
-1. Add the DocuWare File Output System of Record extension step to your Maestro workflow.
-2. Under **You're storing a file**, select a document or envelope from an earlier workflow step.
+### Step 1: Choose the file to store
+
+1. Add the Oracle Fusion File Output extension step.
+2. Select a document or envelope made available by an earlier workflow step.
 3. Click **Next**.
 
-<img src="docuwareasset/14-store-select-file.png" width="500" alt="Select Docusign file or envelope to store">
+Ensure that the selected document is available and that the signing process has completed if you intend to store a signed document.
 
-#### Step 2: Select the DocuWare destination
+### Step 2: Select the Oracle Fusion destination
 
-1. Under **Where are you storing it?**, choose the DocuWare connection.
-2. Under **Select record**, map the **Document ID** of the existing DocuWare record.
-3. Under **Object**, choose the corresponding DocuWare File Cabinet, such as `DW_3_Accounting`.
-4. Click **Next**.
+1. Select your Oracle Fusion connection.
+2. Select the destination business object.
+3. Map the corresponding unique record identifier.
 
-<img src="docuwareasset/15-store-select-location.png" width="500" alt="Select DocuWare connection existing record and object">
+| Business Object | Record Identifier |
+|---|---|
+| Purchase Orders | POHeaderId |
+| Suppliers | SupplierId |
 
-#### Step 3: Configure the stored file name
+Click **Next**.
 
-1. Under **What will you call it?**, enter the desired file-name text or add workflow variables.
-2. Use the file-name controls to build the required name.
-3. Review the selected **Object ID** and destination details.
-4. Click **Apply** to save the step.
+### Step 3: Configure the stored file name
 
-<img src="docuwareasset/16-store-file-name.png" width="500" alt="Configure stored document file name and review destination">
+1. Enter the desired file name or use workflow variables.
+2. Review the selected business object and record identifier.
+3. Click **Apply**.
 
-When the workflow runs successfully, the File Output action sends the selected file to the configured DocuWare destination. The screenshots demonstrate selecting an **existing record** using its Document ID; confirm that this ID is available from a preceding step.
+Example file names:
 
-### Important Information
+- `PO_10001_Signed_Agreement.pdf`
+- `Supplier_100073_Signed_Contract.pdf`
 
-1. All DocuWare system fields, such as Version, Total Pages, Format, etc., are hidden except Document ID.
-2. Fulltext is available only for searching, not when creating or updating records.
-3. DocuWare table fields are currently not supported for Data Read and Data Write operations in the Docusign integration.
-4. Normal text searches work as expected. However, certain special characters have search limitations in both Index Field and Full-text searches due to DocuWare's native search behaviour.
-#### Reference: https://knowledgecenter.docuware.com/docs/searching-with-operators
+When the workflow runs successfully, the selected document is uploaded as an attachment against the specified Oracle Fusion record.
+
+The attachment operation does not replace the original Purchase Order or Supplier record.
+
+## Important Information and Limitations
+
+### 1. Purchase Order Status and Lifecycle
+
+Purchase Orders are presented as a single business object in Docusign.
+
+Internally, the integration uses different Oracle Fusion REST resources depending on the operation.
+
+| Operation | Oracle REST Resource |
+|---|---|
+| Read and Search | purchaseOrders |
+| Create | draftPurchaseOrders |
+| Update | draftPurchaseOrders |
+| Store Documents | draftPurchaseOrders |
+
+Purchase Order updates and document uploads are subject to the availability of the corresponding draft record and Oracle Fusion lifecycle restrictions.
+
+Approved, closed, cancelled or otherwise restricted Purchase Orders may not support direct modification. Certain changes may require an Oracle Fusion change order or another procurement process.
+
+### 2. Dynamic Field Availability
+
+The extension dynamically retrieves field definitions from Oracle Fusion REST API metadata.
+
+- Not all Oracle Fusion fields are searchable.
+- Not all readable fields can be created or updated.
+- System-generated identifiers are read-only.
+- Mandatory fields must be populated during record creation.
+- Field availability may vary between Oracle Fusion environments.
+- Purchase Order write fields are limited to compatible fields exposed by the integration.
+
+Oracle Fusion performs the final validation of all submitted values.
+
+### 3. Search Operators
+
+The availability of comparison operators in Docusign Workflow Builder is controlled by Docusign.
+
+The standard search configuration uses **Equal to**.
+
+Additional comparison operators, including Less than, Greater than, Less than or equal to, and Greater than or equal to, are subject to application support, field-type compatibility and Docusign enablement.
+
+Only operators available in Workflow Builder should be used.
+
+### 4. Date and DateTime Fields
+
+When manually entering a date value, use the ISO date format:
+
+`YYYY-MM-DD`
+
+For example:
+
+`2026-12-11`
+
+DateTime values should include timezone information where required.
+
+For DateTime equality searches, the integration may search within a 24-hour range starting from the supplied date and time.
+
+Search results may depend on the timezone supplied by the workflow.
+
+### 5. Unique Record Identifiers
+
+The extension uses Oracle Fusion internal identifiers for record updates and document attachments.
+
+- Purchase Orders: POHeaderId
+- Suppliers: SupplierId
+
+Purchase Order Number and Supplier Number are business reference numbers and should not be substituted for internal record identifiers when an internal identifier is required.
+
+### 6. Child Resources
+
+The current integration scope is limited to supported Purchase Order and Supplier header-level fields and document attachments.
+
+The following child-resource operations are not included in the standard integration:
+
+- Purchase Order lines
+- Purchase Order schedules
+- Purchase Order distributions
+- Supplier sites
+- Supplier addresses
+- Supplier contacts
+- Supplier bank accounts
+
+Contact ePillars Systems LLC for additional integration requirements.
+
+### 7. Document Attachments
+
+The extension supports uploading documents to Oracle Fusion.
+
+- The current integration file-size limit is 20 MB per file.
+- Oracle Fusion attachment restrictions and permissions also apply.
+- Purchase Order attachments use the configured Oracle attachment category.
+- Supplier attachments are subject to the applicable Oracle Fusion attachment configuration.
+- Existing Oracle Fusion documents cannot be downloaded through the current extension.
+- Document uploads do not automatically submit or approve Oracle Fusion records.
+
+### 8. Authentication and Security
+
+The current integration supports Oracle Fusion username and password authentication.
+
+The extension uses an OAuth authorization process to establish the connection with Docusign.
+
+Oracle Fusion credentials are stored in encrypted form by the integration service.
+
+Users must have the appropriate Oracle Fusion roles, privileges and data access permissions for the required business operations.
+
+### 9. Special Characters in Search Values
+
+Certain special characters and control characters are restricted in search values.
+
+Search behavior also depends on Oracle Fusion REST API query capabilities and field definitions.
+
+### 10. Environment Compatibility
+
+The extension is designed for Oracle Fusion Cloud Procurement using the supported Oracle Fusion REST APIs.
+
+Oracle E-Business Suite and other Oracle ERP products are outside the current integration scope.
 
 ## Frequently Asked Questions
 
-### Does the DocuWare Extension support DocuWare Cloud and on-premises installations?
+### Do I need separate connections for Purchase Orders and Suppliers?
 
-Currently, the DocuWare Extension supports DocuWare Cloud only. Support for DocuWare on-premises installations is planned for a future release.
+No. Both business objects can be accessed through the same Oracle Fusion connection, provided the connected user has the required permissions.
 
-### Can multiple users connect using different DocuWare accounts?
+### Why are Draft Purchase Orders not displayed as a separate business object?
 
-Yes. The integration is designed to support separate DocuWare connections for different users and organizations, subject to configured connection permissions.
+The extension simplifies the user experience by presenting Purchase Orders as a single business object.
+
+The appropriate Oracle Fusion REST resource is selected internally based on the requested operation.
+
+### Can I update an approved Purchase Order?
+
+Not necessarily. Updates depend on the Purchase Order status and Oracle Fusion procurement rules. An approved Purchase Order may require a change order before modification.
+
+### Can I create Purchase Orders and Suppliers?
+
+The extension provides record creation capabilities for supported objects, subject to Oracle Fusion API requirements, mandatory fields and user permissions.
+
+### Can I retrieve Supplier Sites and Purchase Order Lines?
+
+Child-resource retrieval and modification are not included in the current standard integration.
+
+### Can I store signed documents against a Supplier record?
+
+Yes. The File Output action can upload a document against a Supplier record using its SupplierId.
+
+### Can I download existing documents from Oracle Fusion?
+
+No. The current extension supports document upload only.
+
+### Can multiple users connect using different Oracle Fusion accounts?
+
+The integration supports separate Oracle Fusion connections, subject to the configured connection permissions and authentication requirements.
 
 ### What is the difference between Private and Shared connections?
 
-- **Private:** Intended for use by the individual connection owner.
+- **Private:** Intended for the individual connection owner.
 - **Shared:** Can be made available to authorized users according to Docusign connection-sharing settings.
 
-### Can I update existing DocuWare documents?
+### What happens if my Oracle Fusion password changes?
 
-Yes. **Writeback to DocuWare → Update** can update supported document index fields when the workflow correctly identifies the existing document.
+The connection may need to be reconfigured using the updated Oracle Fusion credentials.
 
-### Can I create new records in DocuWare?
+### Does creating or updating a record bypass Oracle Fusion approval processes?
 
-Yes. The extension provides a **Create** action. The requirements depend on the selected File Cabinet and its configuration.
-
-### Can I store completed Docusign documents in DocuWare?
-
-Yes. The File Output capability can store a selected completed document against a configured DocuWare destination, subject to the workflow and connection configuration.
+No. Oracle Fusion business rules, validations, security permissions and approval requirements continue to apply.
 
 ### How do I revoke access?
 
-Disconnect or remove the connection using the available Docusign App Center or connected-app management options. Contact your administrator if associated integration access or credentials must also be revoked.
+Disconnect or remove the connection using the available Docusign connection-management options. Contact your administrator if the associated Oracle Fusion integration access must also be revoked.
 
 ## Need Help or Custom Support?
 
-If you encounter issues installing the extension, configuring authentication, creating workflows, updating index fields, or storing signed documents, contact ePillars Systems LLC.
+If you encounter issues configuring authentication, retrieving Oracle Fusion records, creating workflows, updating records or storing signed documents, contact **ePillars Systems LLC**.
 
 - **Email Support:** [support@epillars.com](mailto:support@epillars.com)
 - **Contact Portal:** [https://www.epillars.com/contact](https://www.epillars.com/contact)
