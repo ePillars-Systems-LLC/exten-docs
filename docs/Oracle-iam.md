@@ -1,471 +1,261 @@
 # Oracle Fusion for Docusign IAM
 
-Learn how to configure and use the **Oracle Fusion Extension for Docusign** to connect your Oracle Fusion Cloud environment with Docusign, retrieve business information, create and update supported records, and store completed signed documents.
+Learn how to connect Oracle Fusion Cloud Procurement with Docusign, retrieve business information, write back supported records and store signed documents as attachments.
 
 ## Overview
 
 The Oracle Fusion Extension for Docusign, developed by **ePillars Systems LLC**, integrates Oracle Fusion Cloud Procurement with Docusign eSignature and Maestro workflows.
 
-The integration enables users to:
+| Business object | Capabilities |
+| --- | --- |
+| Purchase Orders | Read and search purchase orders; create and update eligible draft purchase orders; upload attachments. |
+| Suppliers | Read and search suppliers; create and update supported supplier records; upload attachments. |
 
-- Connect Oracle Fusion Cloud environments to Docusign.
-- Retrieve Purchase Order and Supplier information.
-- Search and select existing Oracle Fusion records.
-- Create and update supported business records through Docusign workflows.
-- Store completed signed documents as attachments against Oracle Fusion records.
-- Configure Private or Shared connections according to business requirements.
-- Dynamically retrieve available business fields based on Oracle Fusion metadata.
-
-### Supported Business Objects
-
-| Business Object | Description |
-|---|---|
-| Purchase Orders | Retrieve purchase order information, create and update eligible draft purchase orders, and store document attachments. |
-| Suppliers | Retrieve supplier information, create and update supported supplier records, and store document attachments. |
-
-The availability of individual operations depends on Oracle Fusion configuration, record status, user permissions and supported API capabilities.
+Operations depend on Oracle permissions, metadata, record status and business rules. Creation and update capabilities must be validated for the intended environment before production use.
 
 ## How to Install and Configure
 
-### Step 1: Locate the Oracle Fusion App in Docusign App Center
+### Step 1: Locate the app
 
-In your Docusign account, navigate to **App Center** and search for the Oracle Fusion extension by **ePillars Systems LLC**.
+In Docusign App Center, search for **Oracle Integration** by ePillars Systems LLC. Follow the available installation or partner-assisted onboarding instructions. Contact ePillars if the app is not available in your account.
 
-Follow the available installation or partner-assisted onboarding instructions.
+### Step 2: Connect your Oracle Fusion account
 
-### Step 2: Connect Your Oracle Fusion Account
+Open the app and select **Connect Account**, then review the authorization information and select **Install and Authorize**, where applicable.
 
-1. Open the Oracle Fusion extension from Docusign App Center.
-2. Click **Connect Account**.
-3. Review the authorization information and click **Install and Authorize**, where applicable.
+### Step 3: Choose the connection type
 
-### Step 3: Choose the Connection Type
+- **Private:** Intended for the individual connection owner.
+- **Shared:** Available to authorized users according to Docusign connection-sharing settings.
 
-Select the connection type that meets your organization's requirements.
+Choose the appropriate type and click **Next**.
 
-- **Private:** The connection is intended for the individual connection owner.
-- **Shared:** The connection can be made available to authorized users according to Docusign connection-sharing settings.
+### Step 4: Name your connection
 
-Choose the appropriate connection type and click **Next**.
+Enter a meaningful name, such as `Oracle Fusion Production` or `Oracle Fusion Test`. Click **Login** to continue.
 
-### Step 4: Name Your Oracle Fusion Connection
+### Step 5: Enter connection details
 
-Enter a meaningful name to identify your Oracle Fusion connection.
+Enter the Oracle Fusion base URL (for example, `https://yourcompany.fa.oraclecloud.com`), username and password. Enter only the HTTPS base URL, without REST paths or query parameters. Submit the connection details for validation.
 
-For example:
+### Step 6: Grant consent
 
-- Oracle Fusion Production
-- Oracle Fusion Test Environment
-- Oracle Fusion Procurement
-
-Click **Login** to continue.
-
-### Step 5: Enter Your Oracle Fusion Connection Details
-
-The Oracle Fusion connection page will appear.
-
-Enter the following information:
-
-- **Oracle Fusion Base URL:** Your Oracle Fusion Cloud environment URL, for example, `https://yourcompany.fa.oraclecloud.com`.
-- **Username:** Your authorized Oracle Fusion user account.
-- **Password:** The password associated with your Oracle Fusion account.
-
-Enter only the base URL. Do not include REST API endpoint paths or query parameters.
-
-Submit the connection details. The application validates the connection before proceeding to authorization.
-
-### Step 6: Grant User Consent
-
-Review the connection information and requested integration access.
-
-Click **Allow Access** to authorize the connection.
-
-After successful authorization, Docusign completes the connection process.
+Review the connection information and requested access, then select **Allow Access** to complete authorization.
 
 ## How to Use the App
 
-Open **Docusign Maestro Workflow Builder**, select the workflow you want to configure, and click **Add Step**.
-
-Select the appropriate Oracle Fusion extension action.
+Open Docusign Maestro Workflow Builder, select your workflow and click **Add Step**. Choose the appropriate Oracle Integration action.
 
 ## 1. Read Data from Oracle Fusion
 
-Use **Read from Oracle Fusion** to retrieve business information and make it available to subsequent workflow steps.
+Use **Read from Oracle Integration** to retrieve business information for subsequent workflow steps.
 
-### Step 1: Select the connection and business object
+### Step 1: Where will you read from?
 
-1. Add the Read from Oracle Fusion step.
-2. Select your configured Oracle Fusion connection.
-3. Select one of the available business objects:
-   - Purchase Orders
-   - Suppliers
-4. Click **Next**.
+1. Select your configured connection.
+2. Under **Oracle Integration object**, select **Purchase Orders** or **Suppliers**.
+3. Continue to the field selection section.
 
-### Step 2: Choose which fields to read
+<img src="oracleasset/01-read-object.png" width="500" alt="Select Purchase Orders or Suppliers in Read from Oracle Integration">
 
-Click **Add or Remove Fields** and select the required business fields.
+### Step 2: Which fields would you like to read?
 
-#### Purchase Order Fields
+1. Click **Add or Remove Fields**.
+2. Select the fields required by later workflow steps. Include `POHeaderId` for Purchase Orders or `SupplierId` for Suppliers when a later update or attachment operation needs the record identifier.
+3. Confirm the selection and click **Next**.
 
-Examples of available fields include:
+<img src="oracleasset/02-read-fields.png" width="500" alt="Purchase Order field selection showing POHeaderId">
 
-| Field | Description |
-|---|---|
-| POHeaderId | Unique Purchase Order identifier |
-| OrderNumber | Purchase Order number |
-| Status | Purchase Order status |
-| Supplier | Supplier name |
-| SupplierId | Supplier identifier |
-| SupplierSite | Supplier site |
-| Buyer | Buyer name |
-| CreationDate | Purchase Order creation date |
-| Ordered | Ordered amount |
+Example fields (availability depends on Oracle metadata):
 
-#### Supplier Fields
+| Purchase Orders | Suppliers |
+| --- | --- |
+| POHeaderId | SupplierId |
+| OrderNumber | SupplierNumber |
+| Supplier | Supplier |
+| CreationDate | TaxRegistrationCountry |
+| SupplierSite | TaxpayerCountry |
 
-Examples of available fields include:
+### Step 3: Which records are you reading from?
 
-| Field | Description |
-|---|---|
-| SupplierId | Unique Supplier identifier |
-| Supplier | Supplier name |
-| SupplierNumber | Supplier number |
-| TaxRegistrationCountry | Tax registration country |
-| TaxpayerCountry | Taxpayer country |
+1. Select the **Oracle Integration field** to search.
+2. Select **Equal to** or another operator if enabled for the app.
+3. Under **Workflow field**, map the corresponding workflow variable.
+4. Click **Done**. Use **AND** or **OR** to combine conditions where appropriate.
+5. Choose the number of records to return and click **Apply**.
 
-The available fields are dynamically retrieved from Oracle Fusion and may vary depending on the environment and supported metadata.
+<img src="oracleasset/03-read-rule.png" width="500" alt="Purchase Order search by Supplier name and multiple-record selection">
 
-Click **Save and Exit**, then continue to the next section.
+| Record selection | Behavior |
+| --- | --- |
+| A single record | Returns the first matching record. It does not guarantee that the matching rule is unique. |
+| Multiple records | Returns up to five matching records in the displayed Maestro configuration. Access them using indexed workflow variables. |
 
-### Step 3: Configure the record matching rule
+**Example — Purchase Orders:** Select Purchase Orders, match `Supplier` to the Supplier Name workflow variable and choose Multiple records to retrieve up to five matching purchase orders. For a specific purchase order, use its internal identifier or a sufficiently specific business reference.
 
-1. Under **Which records are you reading from?**, select the field to search.
-2. Select an available comparison operator.
-3. Enter a value or select the corresponding workflow variable.
-4. Click **Done**.
-5. Choose **A single record** or **Multiple records**, depending on the expected results.
-6. Click **Apply**.
+**Example — Suppliers:** Select Suppliers, match `SupplierNumber` to the Supplier Number workflow variable and retain `SupplierId` for later operations.
 
-#### Example 1: Search for a Purchase Order
-
-| Configuration | Value |
-|---|---|
-| Business Object | Purchase Orders |
-| Search Field | OrderNumber |
-| Operator | Equal to |
-| Workflow Field | Purchase Order Number |
-
-The workflow retrieves Purchase Order information matching the supplied Purchase Order number.
-
-#### Example 2: Search for a Supplier
-
-| Configuration | Value |
-|---|---|
-| Business Object | Suppliers |
-| Search Field | SupplierNumber |
-| Operator | Equal to |
-| Workflow Field | Supplier Number |
-
-The workflow retrieves Supplier information matching the supplied Supplier number.
-
-For operations requiring a specific record, retain the POHeaderId or SupplierId returned by the Read step.
+Use **preview this step** to check the result before publishing the workflow.
 
 ## 2. Create Records in Oracle Fusion
 
-Use **Writeback to Oracle Fusion** with the **Create** setting to create supported records using workflow data.
+### Step 1: Where will you write to?
 
-### Step 1: Choose the destination and Create action
+1. Add **Writeback to Oracle Integration**.
+2. Select the connection and business object.
+3. Under **Write settings**, select **Create**, where available.
+4. Click **Next**.
 
-1. Add the Writeback to Oracle Fusion step.
-2. Select the Oracle Fusion connection.
-3. Select Purchase Orders or Suppliers.
-4. Under **Write settings**, select **Create**, where available.
-5. Click **Next**.
+<img src="oracleasset/04-writeback-settings.png" width="500" alt="Writeback settings showing Update or Create, Update and Create; Update selected in example">
 
-### Step 2: Map the business fields
+### Step 2: Which fields are you writing to?
 
-1. Click **Add or Remove Fields**.
-2. Select the fields required for record creation.
-3. Enter fixed values or map values from earlier workflow steps.
-4. Ensure all mandatory Oracle Fusion fields are populated.
-5. Click **Apply**.
+Click **Add or Remove Fields**, select the supported creation fields and map fixed values or workflow variables. Supply all mandatory values required by Oracle and click **Apply** after completing the configuration.
 
-### Creating Purchase Orders
-
-Purchase Order creation uses the Oracle Fusion Draft Purchase Orders REST resource.
-
-The created Purchase Order remains subject to Oracle Fusion's procurement, validation, submission and approval processes.
-
-Creating a draft Purchase Order does not automatically submit or approve it.
-
-### Creating Suppliers
-
-Supplier creation is subject to Oracle Fusion's supplier registration requirements, mandatory fields, duplicate validations and user permissions.
-
-Creating a supplier record does not automatically create supplier sites, addresses, contacts or bank accounts.
+Purchase Order creation targets the draft purchase order resource. It does not submit or approve a purchase order. Supplier creation is subject to Oracle registration requirements and duplicate checks; it does not automatically create sites, addresses or contacts.
 
 ## 3. Update Existing Oracle Fusion Records
 
-Use **Writeback to Oracle Fusion** with the **Update** setting to modify supported fields on existing records.
+### Step 1: Select the destination
 
-### Step 1: Choose the destination and Update action
+Add **Writeback to Oracle Integration**, choose your connection and Purchase Orders or Suppliers, select **Update** and click **Next**.
 
-1. Add the Writeback to Oracle Fusion step.
-2. Select your Oracle Fusion connection.
-3. Select Purchase Orders or Suppliers.
-4. Under **Write settings**, choose **Update**.
-5. Click **Next**.
+### Step 2: Which fields are you writing to?
 
-### Step 2: Select fields and map their new values
+Click **Add or Remove Fields** and select the fields to modify. Map the new values using the available controls, then click **Next**.
 
-1. Click **Add or Remove Fields**.
-2. Select the supported fields you want to update.
-3. Enter fixed values or map workflow variables.
-4. Click **Next**.
+<img src="oracleasset/05-writeback-fields.png" width="500" alt="Purchase Order update field mapping with required field indicators">
 
-Only fields supported for update by the extension and Oracle Fusion can be modified.
+The screenshot shows examples including Order, Procurement BU, Buyer and SupplierId. Asterisks indicate fields marked required by the displayed configuration. Actual field editability and required values depend on metadata and the operation. Do not change unrelated fields merely to satisfy a form; contact support if mandatory fields prevent a valid partial update.
 
-### Step 3: Identify the record to update
+### Step 3: Which record are you writing to?
 
-Use the unique Oracle Fusion record identifier returned by an earlier workflow step.
+1. Select the unique identifier field.
+2. Set **Operator** to **Equal to**.
+3. Map the identifier returned by the earlier Read step under **Workflow field**.
+4. Click **Done**, then **Apply**.
 
-#### Updating a Purchase Order
+<img src="oracleasset/06-writeback-rule.png" width="500" alt="Writeback matching rule before selecting the identifier">
 
-| Configuration | Value |
-|---|---|
-| Business Object | Purchase Orders |
-| Matching Field | POHeaderId |
-| Operator | Equal to |
-| Workflow Field | POHeaderId from an earlier Read step |
+| Business object | Matching field | Workflow value |
+| --- | --- | --- |
+| Purchase Orders | POHeaderId | POHeaderId from Read step |
+| Suppliers | SupplierId | SupplierId from Read step |
 
-Purchase Order updates are performed through the Draft Purchase Orders REST resource and are subject to the current Purchase Order status.
+Use a unique identifier to avoid updating the wrong record. The screenshot illustrates the configuration screen, not a completed update.
 
-#### Updating a Supplier
+### Update or Create
 
-| Configuration | Value |
-|---|---|
-| Business Object | Suppliers |
-| Matching Field | SupplierId |
-| Operator | Equal to |
-| Workflow Field | SupplierId from an earlier Read step |
-
-Click **Done**, then **Apply**.
-
-**Important:** Always use the correct unique record identifier. Avoid broad matching conditions that could identify multiple records.
+Workflow Builder also displays **Update or Create**. This option is intended to update a matching record or create one if no match exists. Its end-to-end behavior has not yet been confirmed for both objects; use only after validating the matching rule, creation requirements and runtime behavior. Avoid using it with broad matching conditions.
 
 ## 4. Store Signed Documents in Oracle Fusion
 
-Use the extension's **File Output System of Record** action to store completed Docusign documents as attachments against existing Oracle Fusion records.
+Use **Oracle Fusion File Output** to upload a document as an attachment to an existing Oracle record.
 
-### Step 1: Choose the file to store
+### Step 1: What are you storing?
 
-1. Add the Oracle Fusion File Output extension step.
-2. Select a document or envelope made available by an earlier workflow step.
-3. Click **Next**.
+Select a file or envelope available from an earlier workflow step. For signed documents, ensure signing has completed. The supplied example uses a **combined PDF with a Certificate of Completion**. Continue to the destination section.
 
-Ensure that the selected document is available and that the signing process has completed if you intend to store a signed document.
+### Step 2: Where are you storing it?
 
-### Step 2: Select the Oracle Fusion destination
+1. Select your Oracle connection.
+2. Under **Select record**, map the internal identifier from the Read step.
+3. Under **Object**, choose the matching object.
+4. Click **Next**.
 
-1. Select your Oracle Fusion connection.
-2. Select the destination business object.
-3. Map the corresponding unique record identifier.
+<img src="oracleasset/07-file-output-location.png" width="500" alt="File Output destination with purchaseOrders and POHeaderId selected">
 
-| Business Object | Record Identifier |
-|---|---|
-| Purchase Orders | POHeaderId |
-| Suppliers | SupplierId |
+| Destination object | Select record |
+| --- | --- |
+| purchaseOrders | POHeaderId |
+| suppliers | SupplierId |
 
-Click **Next**.
+### Step 3: What will you call it?
 
-### Step 3: Configure the stored file name
-
-1. Enter the desired file name or use workflow variables.
-2. Review the selected business object and record identifier.
+1. Use **Add Variable** and **Add Text** to build the file name.
+2. Review **Object ID** and **File path** to confirm the destination.
 3. Click **Apply**.
 
-Example file names:
+<img src="oracleasset/08-file-output-name.png" width="500" alt="File Output custom file name controls and destination review">
 
-- `PO_10001_Signed_Agreement.pdf`
-- `Supplier_100073_Signed_Contract.pdf`
+Example names: `PO_10001_Signed_Agreement.pdf` or `Supplier_100073_Signed_Contract.pdf`.
 
-When the workflow runs successfully, the selected document is uploaded as an attachment against the specified Oracle Fusion record.
-
-The attachment operation does not replace the original Purchase Order or Supplier record.
+The action uploads the selected file as an attachment. It does not replace the underlying Oracle record or automatically approve it.
 
 ## Important Information and Limitations
 
-### 1. Purchase Order Status and Lifecycle
+### Purchase Order lifecycle
 
-Purchase Orders are presented as a single business object in Docusign.
+Purchase Orders are presented as one business object. Internally, the integration uses `purchaseOrders` for read/search and `draftPurchaseOrders` for create, update and attachment upload. The corresponding draft must exist and be eligible for the operation. Approved or otherwise restricted orders may require a change order. A newly created draft may not be immediately available through the read resource.
 
-Internally, the integration uses different Oracle Fusion REST resources depending on the operation.
+### Field availability and mandatory fields
 
-| Operation | Oracle REST Resource |
-|---|---|
-| Read and Search | purchaseOrders |
-| Create | draftPurchaseOrders |
-| Update | draftPurchaseOrders |
-| Store Documents | draftPurchaseOrders |
+Fields are dynamically discovered from Oracle REST metadata. Only searchable fields can be used in matching rules; only supported writable fields can be modified. System-generated identifiers are read-only. Purchase Order write fields are limited to compatible fields shared by the read and draft resources. Required draft-only fields may limit creation through the standard integration. Oracle performs final validation. The current metadata design may display creation-required fields in Update; verify partial updates in your environment.
 
-Purchase Order updates and document uploads are subject to the availability of the corresponding draft record and Oracle Fusion lifecycle restrictions.
+### Search operators and dates
 
-Approved, closed, cancelled or otherwise restricted Purchase Orders may not support direct modification. Certain changes may require an Oracle Fusion change order or another procurement process.
+Equal to is the currently demonstrated operator. Less than, Greater than, Less than or equal to and Greater than or equal to require field-type validation and Docusign app-specific enablement. Do not assume these are available until enabled and tested. Use `YYYY-MM-DD` for date-only fields and ISO 8601 with timezone for DateTime searches. Current DateTime equality handling searches a 24-hour range starting at the supplied timestamp, rather than exact timestamp equality. Timestamp ordering requires further validation. Certain characters, including semicolons and control characters, are restricted in search values.
 
-### 2. Dynamic Field Availability
+### Record limits and identifiers
 
-The extension dynamically retrieves field definitions from Oracle Fusion REST API metadata.
+The displayed Maestro Read configuration returns at most five records for Multiple records and the first match for A single record. Use `POHeaderId` and `SupplierId` for record-specific operations, not the business reference numbers. Preserve identifiers as returned by the integration.
 
-- Not all Oracle Fusion fields are searchable.
-- Not all readable fields can be created or updated.
-- System-generated identifiers are read-only.
-- Mandatory fields must be populated during record creation.
-- Field availability may vary between Oracle Fusion environments.
-- Purchase Order write fields are limited to compatible fields exposed by the integration.
+### Child resources
 
-Oracle Fusion performs the final validation of all submitted values.
+Standard integration scope is supported header-level fields and attachments. Purchase Order lines, schedules and distributions, and Supplier sites, addresses, contacts and bank accounts are outside the current standard scope. A header-level SupplierSite field does not imply support for the supplier sites child resource.
 
-### 3. Search Operators
+### Attachments
 
-The availability of comparison operators in Docusign Workflow Builder is controlled by Docusign.
+The integration currently limits uploads to 20 MB per file; Oracle and Docusign restrictions may impose additional limits. Purchase Order uploads use the configured attachment category (currently `TO_SUPPLIER`); verify that this category is appropriate for the intended document visibility. Supplier attachments depend on Oracle configuration. Existing Oracle attachments cannot be downloaded through this extension.
 
-The standard search configuration uses **Equal to**.
+### Authentication and permissions
 
-Additional comparison operators, including Less than, Greater than, Less than or equal to, and Greater than or equal to, are subject to application support, field-type compatibility and Docusign enablement.
-
-Only operators available in Workflow Builder should be used.
-
-### 4. Date and DateTime Fields
-
-When manually entering a date value, use the ISO date format:
-
-`YYYY-MM-DD`
-
-For example:
-
-`2026-12-11`
-
-DateTime values should include timezone information where required.
-
-For DateTime equality searches, the integration may search within a 24-hour range starting from the supplied date and time.
-
-Search results may depend on the timezone supplied by the workflow.
-
-### 5. Unique Record Identifiers
-
-The extension uses Oracle Fusion internal identifiers for record updates and document attachments.
-
-- Purchase Orders: POHeaderId
-- Suppliers: SupplierId
-
-Purchase Order Number and Supplier Number are business reference numbers and should not be substituted for internal record identifiers when an internal identifier is required.
-
-### 6. Child Resources
-
-The current integration scope is limited to supported Purchase Order and Supplier header-level fields and document attachments.
-
-The following child-resource operations are not included in the standard integration:
-
-- Purchase Order lines
-- Purchase Order schedules
-- Purchase Order distributions
-- Supplier sites
-- Supplier addresses
-- Supplier contacts
-- Supplier bank accounts
-
-Contact ePillars Systems LLC for additional integration requirements.
-
-### 7. Document Attachments
-
-The extension supports uploading documents to Oracle Fusion.
-
-- The current integration file-size limit is 20 MB per file.
-- Oracle Fusion attachment restrictions and permissions also apply.
-- Purchase Order attachments use the configured Oracle attachment category.
-- Supplier attachments are subject to the applicable Oracle Fusion attachment configuration.
-- Existing Oracle Fusion documents cannot be downloaded through the current extension.
-- Document uploads do not automatically submit or approve Oracle Fusion records.
-
-### 8. Authentication and Security
-
-The current integration supports Oracle Fusion username and password authentication.
-
-The extension uses an OAuth authorization process to establish the connection with Docusign.
-
-Oracle Fusion credentials are stored in encrypted form by the integration service.
-
-Users must have the appropriate Oracle Fusion roles, privileges and data access permissions for the required business operations.
-
-### 9. Special Characters in Search Values
-
-Certain special characters and control characters are restricted in search values.
-
-Search behavior also depends on Oracle Fusion REST API query capabilities and field definitions.
-
-### 10. Environment Compatibility
-
-The extension is designed for Oracle Fusion Cloud Procurement using the supported Oracle Fusion REST APIs.
-
-Oracle E-Business Suite and other Oracle ERP products are outside the current integration scope.
+Oracle authentication currently uses username and password; the Docusign connection uses OAuth authorization. Oracle credentials are stored encrypted by the integration service. Use an authorized account with appropriate procurement roles and data access. The current connection validation uses Purchase Order access, so a supplier-only account may not pass connection validation. Oracle E-Business Suite is outside the current scope.
 
 ## Frequently Asked Questions
 
 ### Do I need separate connections for Purchase Orders and Suppliers?
 
-No. Both business objects can be accessed through the same Oracle Fusion connection, provided the connected user has the required permissions.
+No. Both objects can use the same connection if the account has appropriate permissions.
 
-### Why are Draft Purchase Orders not displayed as a separate business object?
+### Why is Draft Purchase Orders not a separate object?
 
-The extension simplifies the user experience by presenting Purchase Orders as a single business object.
-
-The appropriate Oracle Fusion REST resource is selected internally based on the requested operation.
+The integration exposes a single Purchase Orders object and selects the appropriate REST resource internally.
 
 ### Can I update an approved Purchase Order?
 
-Not necessarily. Updates depend on the Purchase Order status and Oracle Fusion procurement rules. An approved Purchase Order may require a change order before modification.
+Not necessarily. Oracle lifecycle rules apply and a change order may be required.
 
-### Can I create Purchase Orders and Suppliers?
+### Can I create records?
 
-The extension provides record creation capabilities for supported objects, subject to Oracle Fusion API requirements, mandatory fields and user permissions.
+Create is displayed in Workflow Builder. Actual creation depends on mandatory fields, API permissions and successful environment-specific validation.
 
-### Can I retrieve Supplier Sites and Purchase Order Lines?
+### Can I retrieve Supplier Sites or Purchase Order Lines?
 
-Child-resource retrieval and modification are not included in the current standard integration.
+Child-resource retrieval and modification are outside the standard scope.
 
-### Can I store signed documents against a Supplier record?
+### Can I store signed documents against a Supplier?
 
-Yes. The File Output action can upload a document against a Supplier record using its SupplierId.
+Yes, using SupplierId and the suppliers destination, subject to permissions and attachment configuration.
 
-### Can I download existing documents from Oracle Fusion?
+### Can I download existing Oracle documents?
 
-No. The current extension supports document upload only.
+No. The current extension supports upload only.
 
-### Can multiple users connect using different Oracle Fusion accounts?
+### What if my password changes?
 
-The integration supports separate Oracle Fusion connections, subject to the configured connection permissions and authentication requirements.
-
-### What is the difference between Private and Shared connections?
-
-- **Private:** Intended for the individual connection owner.
-- **Shared:** Can be made available to authorized users according to Docusign connection-sharing settings.
-
-### What happens if my Oracle Fusion password changes?
-
-The connection may need to be reconfigured using the updated Oracle Fusion credentials.
-
-### Does creating or updating a record bypass Oracle Fusion approval processes?
-
-No. Oracle Fusion business rules, validations, security permissions and approval requirements continue to apply.
+Reconnect using updated Oracle credentials if the connection no longer authenticates.
 
 ### How do I revoke access?
 
-Disconnect or remove the connection using the available Docusign connection-management options. Contact your administrator if the associated Oracle Fusion integration access must also be revoked.
+Remove or disconnect the connection using Docusign connection management. Contact your administrator to revoke associated Oracle or integration-service access if needed.
 
 ## Need Help or Custom Support?
 
-If you encounter issues configuring authentication, retrieving Oracle Fusion records, creating workflows, updating records or storing signed documents, contact **ePillars Systems LLC**.
+Contact **ePillars Systems LLC** for onboarding, authentication, workflow configuration or additional integration requirements.
 
 - **Email Support:** [support@epillars.com](mailto:support@epillars.com)
 - **Contact Portal:** [https://www.epillars.com/contact](https://www.epillars.com/contact)
 - **Website:** [https://www.epillars.com](https://www.epillars.com)
+
+Oracle reference: [Oracle Fusion Cloud Procurement documentation](https://docs.oracle.com/en/cloud/saas/procurement/).
