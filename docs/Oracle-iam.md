@@ -211,6 +211,22 @@ The integration currently limits uploads to 20 MB per file; Oracle and Docusign 
 ### Authentication and permissions
 
 Oracle authentication currently uses username and password; the Docusign connection uses OAuth authorization. Oracle credentials are stored encrypted by the integration service. Use an authorized account with appropriate procurement roles and data access. The current connection validation uses Purchase Order access, so a supplier-only account may not pass connection validation. Oracle E-Business Suite is outside the current scope.
+## Important Information and Limitations
+
+1. The extension currently supports Purchase Orders and Suppliers in Oracle Fusion Cloud.
+2. The availability of fields for searching, creating and updating records depends on Oracle Fusion field definitions and user permissions.
+3. The **Equal to** comparison operator is currently available in Docusign Workflow Builder. Additional comparison operators are subject to Docusign enablement.
+4. When manually entering a date in Workflow Builder, use the date format displayed in the date selection field (`MM/DD/YYYY` in the illustrated configuration).
+5. A single-record search returns the first matching record, while multiple-record searches return up to five matching records.
+6. Certain special characters, such as semicolons, are restricted in search values. Wildcard searches such as Contains, Starts with and Ends with are currently not supported.
+7. Purchase Order creation, updates and document uploads are subject to Oracle Fusion's Purchase Order status and lifecycle restrictions.
+8. Purchase Order lines, schedules, distributions, Supplier sites, addresses and contacts are currently not supported as separate child-resource operations.
+9. When updating records or uploading documents, select the appropriate record identifier based on the selected business object:
+   - **Purchase Orders:** POHeaderId
+   - **Suppliers:** SupplierId
+10. The maximum supported attachment size is 20 MB per file, subject to Oracle Fusion and Docusign restrictions.
+11. The extension supports uploading documents to Oracle Fusion. Downloading, deleting or replacing existing attachments is currently not supported.
+12. All operations are subject to Oracle Fusion user permissions, mandatory field requirements and business validation rules.
 
 ## Frequently Asked Questions
 
