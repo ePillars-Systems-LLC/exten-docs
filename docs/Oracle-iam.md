@@ -13,34 +13,79 @@ The Oracle Fusion Extension for Docusign, developed by **ePillars Systems LLC**,
 
 Operations depend on Oracle permissions, metadata, record status and business rules. Creation and update capabilities must be validated for the intended environment before production use.
 
+
 ## How to Install and Configure
 
-### Step 1: Locate the app
+### Step 1: Locate the Oracle Integration App in Docusign App Center
 
-In Docusign App Center, search for **Oracle Integration** by ePillars Systems LLC. Follow the available installation or partner-assisted onboarding instructions. Contact ePillars if the app is not available in your account.
+In your Docusign account, navigate to **App Center** and search for **Oracle Integration** by ePillars Systems LLC.
 
-### Step 2: Connect your Oracle Fusion account
+Follow the available installation or partner-assisted onboarding instructions.
 
-Open the app and select **Connect Account**, then review the authorization information and select **Install and Authorize**, where applicable.
+### Step 2: Connect Your Oracle Fusion Account
 
-### Step 3: Choose the connection type
+1. Open the Oracle Integration app from Docusign App Center.
+2. Click **Connect Account**.
+3. Review the authorization information and click **Install and Authorize**, where applicable.
 
-- **Private:** Intended for the individual connection owner.
-- **Shared:** Available to authorized users according to Docusign connection-sharing settings.
+### Step 3: Choose the Connection Type
 
-Choose the appropriate type and click **Next**.
+Select the connection type that meets your organization's requirements.
 
-### Step 4: Name your connection
+<img src="oracleasset/09-connection-visibility.png" width="700" alt="Choose Private or Shared Oracle Fusion connection">
 
-Enter a meaningful name, such as `Oracle Fusion Production` or `Oracle Fusion Test`. Click **Login** to continue.
+- **Private:** The connection is intended for the individual user.
+- **Shared:** The connection can be shared with authorized users according to Docusign connection-sharing settings.
 
-### Step 5: Enter connection details
+Choose **Private** or **Shared**, then click **Next**.
 
-Enter the Oracle Fusion base URL (for example, `https://yourcompany.fa.oraclecloud.com`), username and password. Enter only the HTTPS base URL, without REST paths or query parameters. Submit the connection details for validation.
+### Step 4: Name Your Oracle Fusion Connection
 
-### Step 6: Grant consent
+Enter a meaningful name to identify the Oracle Fusion connection.
 
-Review the connection information and requested access, then select **Allow Access** to complete authorization.
+<img src="oracleasset/10-connection-name.png" width="700" alt="Name the Oracle Fusion connection">
+
+For example, `Oracle Fusion Production` or `Oracle Fusion Test Environment`.
+
+Click **Log In** to continue.
+
+### Step 5: Enter Your Oracle Fusion Connection Details
+
+The Oracle Fusion connection page will appear.
+
+<img src="oracleasset/11-oracle-login.png" width="450" alt="Oracle Fusion connection login screen">
+
+Enter the following information:
+
+- **Connection Name:** A meaningful name to identify your Oracle Fusion connection.
+- **Oracle Fusion URL:** Your Oracle Fusion environment base URL, for example, `https://your-instance.oraclecloud.com`.
+- **Username:** Your Oracle Fusion user account.
+- **Password:** The password associated with your Oracle Fusion account.
+
+Enter only the Oracle Fusion HTTPS base URL. Do not include the REST API path or query parameters.
+
+Click **Continue**. The application securely validates the supplied credentials before proceeding to authorization.
+
+### Step 6: Grant User Consent
+
+After successful credential validation, the **Authorize Connection** page appears.
+
+<img src="oracleasset/12-oracle-consent.png" width="500" alt="Oracle Fusion authorization consent screen">
+
+Review the displayed connection information:
+
+- Connection Name
+- Oracle Fusion Environment
+- Oracle Fusion Username
+- Requested integration access
+
+The requested access allows the Docusign Extension App to read, create and update supported Oracle Fusion records and upload documents according to the configured integration permissions.
+
+Click **Allow Access** to authorize the connection.
+
+After successful authorization, Docusign completes the connection process.
+
+If you do not wish to authorize the connection, click **Cancel**. No new Oracle Fusion connection will be created.
 
 ## How to Use the App
 
