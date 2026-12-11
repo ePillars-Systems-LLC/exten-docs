@@ -72,7 +72,7 @@ After successful credential validation, the **Authorize Connection** page appear
 
 <img src="oracleasset/12-oracle-consent.png" width="500" alt="Oracle Fusion authorization consent screen">
 
-Review the displayed connection information:
+Review the displayed connection information(Mandatory):
 
 - Connection Name
 - Oracle Fusion Environment
